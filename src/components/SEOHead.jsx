@@ -58,7 +58,7 @@ export default function SEOHead({
 
       {/* Structured data (JSON-LD) — e.g. BlogPosting schema for blog posts */}
       {jsonLd && (
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>
       )}
     </Helmet>
   );
