@@ -3,6 +3,8 @@ import { render } from '../dist-ssr/entry-server.js';
 import { renderPage } from '../server/render-page.mjs';
 
 const API = 'https://pashxd-api-214145020309.europe-west1.run.app';
+// Pages from the old pashx.com site that will never come back: 410 lets Google drop them faster than 404.
+const RETIRED_PAGE = /^\/(products|services|cloudmigration)(\/|$)/i;
 
 async function fetchBlog(slug) {
   const response = await fetch(`${API}/api/blogs/${slug}`, {
@@ -29,7 +31,10 @@ export default async function handler(req, res) {
   const route = path.replace(/\/$/, '') || '/';
   try {
     const page = await renderPage({ route, template: await template, render, fetchBlog });
-    if (page.status === 404) res.setHeader('X-Robots-Tag', 'noindex');
+    if (page.status === 404) {
+      res.setHeader('X-Robots-Tag', 'noindex');
+      if (RETIRED_PAGE.test(route)) page.status = 410;
+    }
     return res.status(page.status).end(req.method === 'HEAD' ? undefined : page.html);
   } catch (error) {
     console.error('Public article rendering failed:', error.message);

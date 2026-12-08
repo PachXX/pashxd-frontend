@@ -15,6 +15,20 @@
       }
     },
     {
+      "src": "/cookies/?",
+      "status": 308,
+      "headers": {
+        "Location": "/privacy"
+      }
+    },
+    {
+      "src": "/integrations/?",
+      "status": 308,
+      "headers": {
+        "Location": "/product"
+      }
+    },
+    {
       "src": "/login/?",
       "status": 307,
       "headers": {

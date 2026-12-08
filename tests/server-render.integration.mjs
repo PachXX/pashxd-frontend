@@ -72,3 +72,15 @@ test('HEAD sends no body and unsupported methods are rejected', async () => {
   assert.equal(post.code, 405);
   assert.equal(post.headers.Allow, 'GET, HEAD');
 });
+
+test('retired old-site pages return 410 so search engines drop them', async () => {
+  for (const route of ['/Products/InvestorPitch', '/services/CRM', '/CloudMigration']) {
+    const res = responseRecorder();
+    await handler({ method: 'GET', query: { route } }, res);
+    assert.equal(res.code, 410, route);
+    assert.equal(res.headers['X-Robots-Tag'], 'noindex');
+  }
+  const unknown = responseRecorder();
+  await handler({ method: 'GET', query: { route: '/product-tour-old' } }, unknown);
+  assert.equal(unknown.code, 404);
+});
