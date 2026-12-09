@@ -28,7 +28,7 @@ const industries = [
   "Other",
 ];
 
-const CALENDLY_URL = "https://calendly.com/shahil-pashx/30min";
+const CALENDLY_URL = "https://calendly.com/moideenshahil2-aes/30min";
 
 // Manual switch: the page can't detect from outside the iframe whether the
 // calendar is usable. On 2026-10-26 the previous Calendly account showed "This
