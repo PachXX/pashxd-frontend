@@ -196,7 +196,13 @@ export default function BookDemoPage() {
           {CALENDLY_ENABLED && (
             <div className="bg-white border border-slate-200 rounded-2xl p-4 md:p-6 shadow-xl">
               <iframe
-                src={CALENDLY_URL}
+                src={`${CALENDLY_URL}?${new URLSearchParams({
+                  // Calendly only posts calendly.event_scheduled to the parent page with these.
+                  embed_domain: window.location.hostname,
+                  embed_type: "Inline",
+                  name: formData.name,
+                  email: formData.email,
+                })}`}
                 width="100%"
                 height="700"
                 frameBorder="0"
