@@ -43,19 +43,22 @@ export default function ProductTour() {
   const sectionRef = useRef(null);
   const tracked = useRef(false);
   const [near, setNear] = useState(false);
-  const [src, setSrc] = useState(FULL);
+  const [src, setSrc] = useState(null);
 
   useEffect(() => {
-    if (prefersLightVideo()) setSrc(LIGHT);
+    const reveal = () => {
+      setSrc(prefersLightVideo() ? LIGHT : FULL);
+      setNear(true);
+    };
     const el = sectionRef.current;
     if (!el || typeof IntersectionObserver === "undefined") {
-      setNear(true);
-      return undefined;
+      const timer = setTimeout(reveal, 0);
+      return () => clearTimeout(timer);
     }
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          setNear(true);
+          reveal();
           io.disconnect();
         }
       },
@@ -74,7 +77,7 @@ export default function ProductTour() {
   // If the light file ever fails to load, fall back to the full one rather
   // than leave a dead player.
   const onError = () => {
-    if (src !== FULL) setSrc(FULL);
+    if (src === LIGHT) setSrc(FULL);
   };
 
   return (
@@ -90,9 +93,9 @@ export default function ProductTour() {
 
         <div className="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-xl shadow-slate-900/5">
           <video
-            key={src}
+            key={src || "pending"}
             className="block aspect-video w-full"
-            src={src}
+            src={src || undefined}
             controls
             playsInline
             preload={near ? "metadata" : "none"}
